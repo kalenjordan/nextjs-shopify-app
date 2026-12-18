@@ -7,8 +7,8 @@
  * To update this file, run `npm run update:config` or `bun run update:config`
  */
 
-import shopify from "@/utils/shopify.js";
 import appUninstallHandler from "@/utils/webhooks/app_uninstalled.js";
+import shopify from "@/utils/shopify.js";
 
 async function buffer(readable) {
   const chunks = [];
@@ -46,7 +46,7 @@ export default async function handler(req, res) {
     //SWITCHCASE
     switch (validateWebhook.topic) {
       case "APP_UNINSTALLED":
-        appUninstallHandler(
+        await appUninstallHandler(
           validateWebhook.topic,
           shop,
           rawBody,
